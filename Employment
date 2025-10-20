@@ -1,0 +1,40 @@
+package employment;
+
+import java.awt.GridLayout;
+import java.awt.Label;
+import java.awt.TextArea;
+import java.awt.event.*;  
+import javax.swing.*;    
+
+public class Employment {
+    public static void main(String[] args) {  
+	JFrame f = new JFrame("Employee Information Form");  
+        JButton b = new JButton("Copy Info"); 
+        f.setSize(500, 500);
+        Label nml = new Label("Insert name:");
+        Label idl = new Label("Insert employee ID:");
+        Label dpl = new Label("Insert department:");
+	JTextField n = new JTextField();  
+        JTextField ei = new JTextField();  
+        JTextField d = new JTextField(); 
+        TextArea ou = new TextArea();
+        f.setLayout(new GridLayout(6, 6, 12, 12));
+        f.add(nml);
+        f.add(n);
+        f.add(idl);
+        f.add(ei);
+        f.add(dpl);
+        f.add(d);
+        f.add(b);
+        f.add(ou);
+ 
+	b.addActionListener((ActionEvent e) -> {
+        ou.append("Employee Details: \n");
+        ou.append("Name: " + n.getText() + "\n");
+        ou.append("Employee ID: " + ei.getText() + "\n");
+        ou.append("Department: " + d.getText() + "\n");
+        ou.append("\n");
+        });  
+        f.setVisible(true);
+    }  
+}
